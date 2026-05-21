@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nutritionist RAG</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Nutritionist RAG</h1>
+        <p>Build a local markdown knowledge base, then search and chat with grounded sources.</p>
+      </div>
+      <div class="record-count" id="recordCount">0 records</div>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel records-panel">
+        <div class="panel-header">
+          <h2>Add record</h2>
+          <div class="tabs" role="tablist" aria-label="Record input mode">
+            <button class="tab active" id="manualTab" type="button">Type</button>
+            <button class="tab" id="uploadTab" type="button">Upload</button>
+          </div>
+        </div>
+
+        <form id="manualForm" class="record-form">
+          <label>
+            Title
+            <input id="manualTitle" name="title" placeholder="Example: Diabetes meal guide">
+          </label>
+          <label>
+            Markdown
+            <textarea id="manualContent" name="content" placeholder="# Breakfast ideas&#10;- Oats with Greek yoghurt&#10;- Add berries for fibre"></textarea>
+          </label>
+          <button class="primary-button" type="submit">Add typed record</button>
+        </form>
+
+        <form id="uploadForm" class="record-form hidden">
+          <label>
+            Markdown file
+            <input id="markdownFile" name="file" type="file" accept=".md,text/markdown">
+          </label>
+          <button class="primary-button" type="submit">Upload file</button>
+        </form>
+
+        <div class="record-list-wrap">
+          <h2>Records</h2>
+          <ul id="recordList" class="record-list"></ul>
+        </div>
+      </aside>
+
+      <section class="panel main-panel">
+        <div class="search-area">
+          <label for="searchInput">Search records</label>
+          <div class="search-row">
+            <input id="searchInput" placeholder="Search nutrients, conditions, meal plans...">
+            <button id="searchButton" class="secondary-button" type="button">Search</button>
+          </div>
+          <div id="searchResults" class="results"></div>
+        </div>
+
+        <div class="chat-area">
+          <div class="panel-header">
+            <h2>Chat</h2>
+            <span class="status" id="statusText">Ready</span>
+          </div>
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" placeholder="Ask a question about the uploaded records...">
+            <button class="primary-button" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

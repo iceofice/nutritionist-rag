@@ -1,0 +1,4 @@
+bin/
+obj/
+Data/records.json
+.DS_Store
